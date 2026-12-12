@@ -49,33 +49,36 @@ html, body {
   background: rgba(15, 23, 42, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
-  padding: 10px 12px;
+  padding: 6px 10px;
 }
 
 .caller-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: 6px;
+  margin-bottom: 6px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .brand-title {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.92rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .pill-btn, .icon-btn, .primary-sm-btn {
@@ -83,10 +86,11 @@ html, body {
   background: var(--surface);
   color: var(--text);
   border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 0.78rem;
+  padding: 4px 8px;
+  font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .icon-btn.active {
@@ -110,10 +114,10 @@ html, body {
   min-width: 0;
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--text);
-  padding: 10px 12px;
-  font-size: 1.05rem;
+  padding: 7px 10px;
+  font-size: 0.95rem;
   font-weight: 600;
   outline: none;
 }
@@ -126,10 +130,10 @@ html, body {
   background: var(--accent-dark);
   color: #fff;
   border: none;
-  border-radius: 10px;
-  padding: 10px 16px;
+  border-radius: 8px;
+  padding: 7px 14px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
@@ -141,10 +145,10 @@ html, body {
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
+  border-radius: 8px;
+  padding: 7px 11px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   cursor: pointer;
 }
 
@@ -176,9 +180,9 @@ html, body {
 .recent-strip {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   overflow-x: auto;
-  padding-top: 8px;
+  padding-top: 5px;
   scrollbar-width: none;
 }
 
@@ -259,7 +263,7 @@ html, body {
 
 /* Main Tickets */
 .tickets-container {
-  padding: 10px 12px 28px;
+  padding: 6px 8px 20px;
   flex: 1;
 }
 
@@ -267,8 +271,8 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
-  font-size: 0.82rem;
+  margin-bottom: 5px;
+  font-size: 0.76rem;
   color: var(--muted);
 }
 
@@ -281,14 +285,14 @@ html, body {
 .tickets-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 
 .ticket-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px;
+  border-radius: 9px;
+  padding: 4px 6px;
   transition: border-color 0.2s;
 }
 
@@ -301,46 +305,48 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 6px;
+  gap: 4px;
+  margin-bottom: 3px;
 }
 
 .ticket-title-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 
 .ticket-name {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .ticket-progress {
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   color: var(--muted);
   background: var(--bg);
-  padding: 2px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
 }
 
 .ticket-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .mini-btn {
   background: var(--surface-2);
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 0.74rem;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -348,15 +354,15 @@ html, body {
 .ticket-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 6px;
+  gap: 3px;
+  margin-bottom: 4px;
 }
 
 .badge {
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
   background: var(--bg);
   color: var(--muted);
   border: 1px solid var(--border);
@@ -378,17 +384,17 @@ html, body {
 .ticket-grid {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
-  gap: 3px;
+  gap: 2px;
 }
 
 .cell {
-  aspect-ratio: 1 / 0.92;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 5px;
+  border-radius: 4px;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.8rem;
   user-select: none;
 }
 

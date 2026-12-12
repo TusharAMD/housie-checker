@@ -373,9 +373,7 @@ Return a JSON array matching this exact structure:
       header.append(titleGroup, actions);
       card.appendChild(header);
 
-      // Badges
-      const badges = document.createElement('div');
-      badges.className = 'ticket-badges';
+      // Badges (only show won claims or validation warnings to keep cards compact)
       const badgeDefs = [
         ['Early 5', claims.early5],
         ['Top', claims.topLine],
@@ -393,11 +391,12 @@ Return a JSON array matching this exact structure:
           : []),
         ['Full House', claims.fullHouse],
       ];
-      for (const [label, won] of badgeDefs) {
+      const wonBadges = badgeDefs.filter(([, won]) => won);
+      for (const [label] of wonBadges) {
         const b = document.createElement('span');
-        b.className = won ? 'badge won' : 'badge';
-        b.textContent = won ? `✓ ${label}` : label;
-        badges.appendChild(b);
+        b.className = 'badge won';
+        b.textContent = `✓ ${label}`;
+        titleGroup.appendChild(b);
       }
       if (issues.length > 0) {
         const warn = document.createElement('span');
@@ -405,9 +404,8 @@ Return a JSON array matching this exact structure:
         warn.textContent = `⚠ Check (${issues.length})`;
         warn.title = issues.join(' ');
         warn.addEventListener('click', () => openEditModal(ticket.id));
-        badges.appendChild(warn);
+        titleGroup.appendChild(warn);
       }
-      card.appendChild(badges);
 
       // 3x9 Grid
       const gridEl = document.createElement('div');
@@ -713,15 +711,15 @@ Return a JSON array matching this exact structure:
       if (wakeLock) {
         await wakeLock.release();
         wakeLock = null;
-        wakeLockBtn.textContent = '☀️ Awake: Off';
+        wakeLockBtn.textContent = '☀️ Off';
         wakeLockBtn.classList.remove('active');
       } else {
         wakeLock = await navigator.wakeLock.request('screen');
-        wakeLockBtn.textContent = '☀️ Awake: On';
+        wakeLockBtn.textContent = '☀️ On';
         wakeLockBtn.classList.add('active');
         wakeLock.addEventListener('release', () => {
           wakeLock = null;
-          wakeLockBtn.textContent = '☀️ Awake: Off';
+          wakeLockBtn.textContent = '☀️ Off';
           wakeLockBtn.classList.remove('active');
         });
       }
