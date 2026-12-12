@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Housie Helper — Multi-Ticket Marker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sticky Top Caller Bar -->
+    <header class="caller-bar">
+      <div class="caller-top">
+        <div class="brand">
+          <span class="brand-title">Housie Helper</span>
+          <button id="calledStatsBtn" class="pill-btn" type="button" aria-expanded="false">
+            <span id="calledCount">0</span> called ▾
+          </button>
+        </div>
+        <div class="header-actions">
+          <button id="wakeLockBtn" class="icon-btn" type="button" title="Keep screen awake">☀️ Awake: Off</button>
+          <button id="openImportBtn" class="primary-sm-btn" type="button">+ Add Tickets</button>
+        </div>
+      </div>
+
+      <form id="callForm" class="call-form" autocomplete="off">
+        <input
+          id="numberInput"
+          type="number"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          min="1"
+          max="90"
+          placeholder="Enter number (1–90)"
+          aria-label="Called number"
+          required
+        />
+        <button type="submit" class="mark-btn">Mark</button>
+        <button id="undoBtn" type="button" class="secondary-btn" disabled>Undo</button>
+      </form>
+
+      <!-- Recent Called Strip -->
+      <div id="recentStrip" class="recent-strip" aria-live="polite">
+        <span class="muted-hint">No numbers called yet.</span>
+      </div>
+
+      <!-- Collapsible 1–90 Called Board -->
+      <div id="boardDrawer" class="board-drawer hidden">
+        <div class="board-header">
+          <span>Called Numbers (1–90)</span>
+          <button id="resetMarksBtn" type="button" class="danger-link">Reset Marks</button>
+        </div>
+        <div id="boardGrid" class="board-grid"></div>
+      </div>
+    </header>
+
+    <!-- Claim Toast Banner -->
+    <div id="claimBanner" class="claim-banner hidden" role="status"></div>
+
+    <!-- Main Tickets Container -->
+    <main class="tickets-container">
+      <div id="emptyState" class="empty-state hidden">
+        <h2>No Tickets Yet</h2>
+        <p>Take a photo of your paper tickets, extract JSON with Gemini, and paste it here to track all your tickets on one screen.</p>
+        <div class="empty-actions">
+          <button id="emptyAddBtn" class="mark-btn" type="button">+ Add Tickets from Gemini</button>
+          <button id="loadDemoBtn" class="secondary-btn" type="button">Load 2 Sample Tickets</button>
+        </div>
+      </div>
+
+      <div id="ticketsToolbar" class="tickets-toolbar hidden">
+        <span id="ticketSummary">0 tickets</span>
+        <div class="toolbar-right">
+          <button id="toggleExtrasBtn" type="button" class="mini-btn">Extra Claims: On</button>
+          <button id="clearAllTicketsBtn" type="button" class="danger-link">Clear All</button>
+        </div>
+      </div>
+
+      <div id="ticketsList" class="tickets-list"></div>
+    </main>
+  </div>
+
+  <!-- Add / Import Tickets Modal -->
+  <div id="importModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-backdrop" data-close-modal="importModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="importTitle">Add Tickets</h2>
+        <button class="close-btn" type="button" data-close-modal="importModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="step-box">
+          <div class="step-row">
+            <span class="step-num">1</span>
+            <span>Copy the prompt &amp; send it with your ticket photo(s) in the Gemini app.</span>
+          </div>
+          <button id="copyPromptBtn" class="secondary-btn full-width" type="button">📋 Copy Gemini Prompt</button>
+        </div>
+
+        <div class="step-box">
+          <div class="step-row">
+            <span class="step-num">2</span>
+            <span>Paste Gemini's JSON response below (adds to your existing tickets).</span>
+          </div>
+          <textarea
+            id="jsonInput"
+            rows="6"
+            placeholder='Paste JSON here, e.g. [{"name":"A01","grid":[...]}]'
+            spellcheck="false"
+          ></textarea>
+          <div id="importError" class="error-msg hidden"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="manualAddBtn" class="secondary-btn" type="button">+ Blank Ticket</button>
+        <button id="importSubmitBtn" class="mark-btn" type="button">Add Tickets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Ticket Modal -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-backdrop" data-close-modal="editModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="editTitle">Edit Ticket</h2>
+        <button class="close-btn" type="button" data-close-modal="editModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field-label" for="editTicketName">Ticket Name</label>
+        <input id="editTicketName" type="text" class="text-input" placeholder="e.g. A01" />
+
+        <p class="edit-hint">Tap any cell to enter or clear a number (leave blank for empty).</p>
+        <div id="editGrid" class="edit-grid"></div>
+        <div id="editValidationMsg" class="warning-msg hidden"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="deleteTicketBtn" class="danger-btn" type="button">Delete</button>
+        <button id="saveEditBtn" class="mark-btn" type="button">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
